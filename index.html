@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lord Sebastian Ilmeth Vilethorn-Alterian &mdash; Artificer Dossier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #05030a;
+      --bg-alt: #0d0716;
+      --bg-panel: #12091f;
+      --accent: #a855ff;
+      --accent-soft: #c084fc33;
+      --accent-strong: #7c2cff;
+      --accent-secondary: #22c7b8;
+      --text-main: #f4f4ff;
+      --text-soft: #c7c7e0;
+      --border-subtle: #2a143f;
+      --danger: #f97373;
+      --mono: "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top, #1f1033 0, #05030a 55%);
+      color: var(--text-main);
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #12091f, #080312);
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      padding: 1.75rem 1.75rem 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .header-main {
+      flex: 1 1 220px;
+    }
+
+    .name {
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.35rem;
+    }
+
+    .name span.accent {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      max-width: 30rem;
+    }
+
+    .header-badge {
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: radial-gradient(circle at left, #3b0764 0, transparent 60%);
+    }
+
+    .header-badge-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-secondary);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    p {
+      margin: 0 0 0.5rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+
+    .stat-block {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat {
+      background: radial-gradient(circle at top, #1f1133 0, #080312 65%);
+      border-radius: 0.9rem;
+      padding: 0.75rem 0.8rem;
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-soft);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-score {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .stat-mod {
+      font-size: 0.8rem;
+      color: var(--accent-secondary);
+    }
+
+    .inline-kv {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .inline-kv span.label {
+      color: var(--accent-secondary);
+    }
+
+    ul {
+      margin: 0.15rem 0 0.5rem 1.1rem;
+      padding: 0;
+      color: var(--text-soft);
+      font-size: 0.93rem;
+    }
+
+    li + li {
+      margin-top: 0.15rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.2rem 0 0.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.2rem 0.6rem;
+      background: #080312;
+      color: var(--text-soft);
+    }
+
+    .pill.strong {
+      border-color: var(--accent-soft);
+      background: #160826;
+      color: var(--accent);
+    }
+
+    .box {
+      border-radius: 0.9rem;
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem 0.9rem;
+      background: #090312;
+      margin-top: 0.35rem;
+    }
+
+    .box-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+      margin: 1.75rem 0 1.25rem;
+    }
+
+    .public-section {
+      border-radius: 1rem;
+      border: 1px dashed var(--accent-soft);
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: radial-gradient(circle at top, #140826 0, #05030a 70%);
+    }
+
+    .public-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .dm-only {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--danger);
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="header">
+        <div class="header-main">
+          <p class="subtitle">Half-Elf &middot; Armorer Artificer 4 &middot; Sage (Eldritch Researcher)</p>
+          <h1 class="name"><span class="accent">Lord Sebastian</span> Ilmeth Vilethorn-Alterian</h1>
+          <p class="tagline">Falsely-elevated noble, insomniac arcane tinkerer, and reluctant custodian of a whispering prosthetic arm.</p>
+        </div>
+        <div>
+          <div class="header-badge">
+            <span class="header-badge-dot"></span>
+            <span>DM Dossier &mdash; Private Lore</span>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <div class="dm-only">DM-ONLY SUMMARY</div>
+        <p><strong>Concept:</strong> Publicly, Sebastian is the last heir of the Alterian high-elf line, known as eccentric arcane nobility. Secretly, he was a stolen child raised as a Vilethorn: a servant-class test subject in their hidden laboratories, alongside a "brother" who shared his fate.</p>
+        <p>As a teenager he watched his brother succumb to an eldritch curse on the experiment table. In a desperate attempt to save him, Sebastian tried to reenact the Alterians' rituals from memory, overloading their apparatus. The resulting catastrophe obliterated his right arm, killed the Alterian research council, and left his brother missing &mdash; dead, transformed, or taken.</p>
+        <p>Between life and death, something in his dreams offered help: a way to "fix" his arm and someday "find" his brother. He accepted without understanding. He later woke in the shattered lab, half-remembering an extended trance in which he forged his own arcane prosthetic. Since then he suffers chronic nightmares, occasional sleepwalking, and no clear knowledge of the patron behind the whispers.</p>
+        <p>With no Alterians left, the outside world assumed Sebastian was their legitimate heir. He inherited the manor and labs and has been reverse-engineering their work to become an artificer in his own right. His noble persona is largely theatre; he knows little of proper etiquette and compensates with bravado and over-formal language.</p>
+        <p><strong>Why he is in Saltmarsh:</strong> Rumours along the coast speak of sailors and prisoners showing symptoms disturbingly similar to the curse that took his brother: disturbed sleep, strange languages, uncanny changes in behaviour, and those who return from the sea "not quite themselves". Sebastian has travelled to Saltmarsh to quietly investigate these cases, hoping for any lead on his brother's fate and to understand whether the same eldritch influence that tainted the Alterians now seeps from the deep.</p>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="grid-2">
+        <div>
+          <h2>Personality & Quirks</h2>
+          <p><strong>Public face:</strong> A young, slightly theatrical lord from a distant city, leaning hard on his title and elaborate multi-barrelled name. Outwardly composed, privately anxious.</p>
+          <p><strong>False noble:</strong> Sebastian imitates nobility from observation rather than training. He overuses formal titles, gets regional customs wrong, and occasionally misquotes courtly phrases. When pressed, he deflects with dry humour or feigned offence.</p>
+          <p><strong>Insomniac mind:</strong> He runs on poor sleep, bitter stimulants, and obsessive focus. He dreads long, quiet nights; arguments about when to rest make him visibly tense, though he does not mechanically suffer from lack of rest.</p>
+          <p><strong>Protective streak:</strong> Any hint of exploited apprentices, test subjects, or cursed innocents pulls him in. He will interpose himself in danger for such people with little hesitation.</p>
+          <p><strong>Whispering arm:</strong> He sometimes tilts his head as if listening to the prosthetic. During spellcasting, purple runes spiral along its plates. This is purely flavour; all mechanics follow normal artificer rules.</p>
+        </div>
+        <div>
+          <h2>Appearance</h2>
+          <p><strong>Race / build:</strong> Half-elf, mid-twenties, tall and lean. He carries himself with rehearsed poise that slips when he forgets people are watching.</p>
+          <p><strong>Face & hair:</strong> Sharp elven angles softened by human features, with faint permanent shadows under his eyes. Dark, slightly unruly hair carries a single deliberate streak of <span style="color: var(--accent);">violet</span>, echoing the glow of his runes.</p>
+          <p><strong>Prosthetic arm:</strong> His right arm is a polished arcane construction: layered plates, delicate joints, and etched sigils that can flare to life in defensive patterns. Often bandaged or gloved in public; revealed when combat or tinkering demands it.</p>
+          <p><strong>Dress:</strong> A high-collared long coat over fitted, well-tailored clothing &mdash; all darker fabrics with subtle embroidery that, upon close inspection, forms arcane diagrams. A pocket watch bearing an octopus sigil hangs from a chain, always within reach.</p>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section>
+        <h2>Ability Scores</h2>
+        <div class="inline-kv">
+          <span class="label">Level 4</span>
+          <span>Point Buy &middot; Half-Elf</span>
+          <span>ASI: +2 Intelligence</span>
+        </div>
+        <div class="stat-block">
+          <div class="stat">
+            <div class="stat-label">Strength</div>
+            <div class="stat-score">8</div>
+            <div class="stat-mod">&minus;1</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Dexterity</div>
+            <div class="stat-score">14</div>
+            <div class="stat-mod">+2</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Constitution</div>
+            <div class="stat-score">15</div>
+            <div class="stat-mod">+2</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Intelligence</div>
+            <div class="stat-score">18</div>
+            <div class="stat-mod">+4</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Wisdom</div>
+            <div class="stat-score">10</div>
+            <div class="stat-mod">+0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Charisma</div>
+            <div class="stat-score">15</div>
+            <div class="stat-mod">+2</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div>
+          <h2>Skills</h2>
+          <p>Proficient skills (with story hooks):</p>
+          <ul>
+            <li><strong>Arcana</strong> &mdash; years in the labs, now turned to self-directed study.</li>
+            <li><strong>History</strong> &mdash; Alterian archives, plus broader academic reading.</li>
+            <li><strong>Investigation</strong> &mdash; disassembling devices and reconstructing incidents.</li>
+            <li><strong>Perception</strong> &mdash; jumpy insomniac habits, always scanning for threats.</li>
+            <li><strong>Deception</strong> &mdash; selling the illusion of being born a noble, not made into one.</li>
+            <li><strong>Persuasion</strong> &mdash; when charm and a title work better than the truth.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tools & Languages</h2>
+          <div class="box">
+            <div class="box-title">Tool Proficiencies</div>
+            <p><strong>Thieves' Tools</strong> &mdash; learned by watching researchers secure and bypass their own locks.</p>
+            <p><strong>Tinker&rsquo;s Tools</strong> &mdash; for delicate gadget work and arm maintenance.</p>
+            <p><strong>Smith&rsquo;s Tools</strong> &mdash; for heavier repairs and re-forging of plates and armor.</p>
+          </div>
+          <div class="box">
+            <div class="box-title">Languages</div>
+            <p><strong>Common, Elvish</strong> &mdash; upbringing in an elven noble household.</p>
+            <p><strong>Deep Speech</strong> &mdash; lingering understanding from exposure to eldritch texts and whispers.</p>
+            <p><strong>Draconic</strong> &mdash; standard language of advanced arcane research.</p>
+            <p><strong>Undercommon</strong> &mdash; picked up from coded notes and shadowy correspondences around the labs.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section>
+        <h2>Armorer Subclass &amp; Arm Modes</h2>
+        <p>Sebastian&rsquo;s right arm and armor are a single integrated system: his <strong>Arcane Armor</strong>. All mechanics follow the standard Armorer rules; the flavour is focused through the prosthetic.</p>
+
+        <h3>Arcane Armor (General)</h3>
+        <ul>
+          <li>Armor is a bonded arcane harness, donned or doffed as a single piece. Visually: a reinforced rig anchored to and radiating out from the prosthetic arm.</li>
+          <li>The right arm functions as the focus for infusions and spellcasting. Runes along its length glow when channeling magic.</li>
+        </ul>
+
+        <h3>Guardian Configuration &mdash; Default</h3>
+        <p><strong>Thunder Gauntlets:</strong> The prosthetic arm can project concussive force through its plates and knuckles. When Sebastian strikes an enemy, a focused thunderclap erupts at the point of impact.</p>
+        <ul>
+          <li><strong>Mechanics:</strong> Built-in melee weapons (use Intelligence for attacks and damage). On a hit, deal thunder damage and impose disadvantage on the target&rsquo;s attacks against creatures other than Sebastian until his next turn.</li>
+          <li><strong>Flavour:</strong> Plates along the forearm shift and lock; sigils ignite; a blast of compressed sound and eldritch pressure launches from the impact.</li>
+        </ul>
+
+        <p><strong>Defensive Field:</strong> The arm can vent stored arcane energy outward in a protective lattice.</p>
+        <ul>
+          <li><strong>Mechanics:</strong> Bonus action to gain temporary hit points, per normal Armorer rules.</li>
+          <li><strong>Flavour:</strong> Hexagonal purple wards flare around Sebastian, originating from the arm&rsquo;s core. They crack and dim as they absorb blows.</li>
+        </ul>
+
+        <h3>Infiltrator Configuration &mdash; Optional</h3>
+        <p>If Sebastian reconfigures the armor during a long rest, the prosthetic shifts to an Infiltrator mode:</p>
+        <ul>
+          <li><strong>Lightning Launcher:</strong> A focusing lens along the arm&rsquo;s wrist channels a silent lance of lightning at distant targets.</li>
+          <li><strong>Powered Steps / Dampening Field:</strong> Micro-runes adjust his stride and sound, letting him move quicker and more quietly.</li>
+        </ul>
+        <p>He will normally arrive in Saltmarsh in <strong>Guardian</strong> mode, favouring protection and close-quarters control.</p>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="grid-2">
+        <div>
+          <h2>Infusions</h2>
+          <p>At level 4, Sebastian knows four infusions and can maintain two at a time.</p>
+
+          <h3>Active at Campaign Start</h3>
+          <div class="box">
+            <div class="box-title">Enhanced Defense &mdash; Runes of Reinforcement</div>
+            <p><strong>Item:</strong> Arcane Armor / prosthetic arm.</p>
+            <p><strong>Mechanics:</strong> Standard <em>Enhanced Defense</em> infusion; grants +1 AC while the armor is worn.</p>
+            <p><strong>Flavour:</strong> The arm and chest plates are etched with interlocking sigils. When a strike lands, these runes flare in geometric patterns, hardening the plates momentarily as though reality itself refuses the blow.</p>
+          </div>
+
+          <div class="box">
+            <div class="box-title">Mind Sharpener &mdash; Eldritch Timepiece</div>
+            <p><strong>Item:</strong> Octopus-crest pocket watch worn on a chain.</p>
+            <p><strong>Mechanics:</strong> Standard <em>Mind Sharpener</em> infusion. The watch has 4 charges. When Sebastian fails a Constitution save to maintain concentration, he can use his reaction to expend 1 charge and choose to succeed instead. Expended charges return after a long rest.</p>
+            <p><strong>Flavour:</strong> In the instant his focus falters, Sebastian snaps open the watch. Its hands spin wildly as the world seems to stutter. To onlookers, there is only a heartbeat of distortion; to Sebastian, it feels as though he compresses an extra hour of grim focus into that moment, clinging to the spell. Each use leaves him a little more wired and worn, but there is no mechanical exhaustion &mdash; only roleplayed strain.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3>Other Infusions Known</h3>
+          <div class="box">
+            <div class="box-title">Enhanced Weapon</div>
+            <p><strong>Mechanics:</strong> Standard <em>Enhanced Weapon</em> infusion; when active, grants +1 to attack and damage rolls with a chosen weapon (Thunder gauntlet).</p>
+            <p><strong>Flavour:</strong> Additional sigils are etched along the striking surfaces of the arm or weapon, causing impacts to leave faint, lingering arcs of violet light.</p>
+          </div>
+          <div class="box">
+            <div class="box-title">Replicate Magic Item &mdash; Bag of Holding</div>
+            <p><strong>Mechanics:</strong> Standard replicated <em>Bag of Holding</em> as per infusion options.</p>
+            <p><strong>Flavour:</strong> An inner coat compartment whose interior space drops away into an impossible void. When Sebastian reaches in, faint echoes and distant chimes accompany his hand until it closes around the desired object. At Saltmarsh start, this may be dormant or only lightly used, depending on table needs.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section>
+        <h2>Spellcasting &amp; Eldritch Flavour</h2>
+        <p><strong>Spellcasting Ability:</strong> Intelligence (spell save DC 14, spell attack +6 at level 4). All flavour below is cosmetic; mechanics follow the artificer spell list and standard rules.</p>
+
+        <h3>Cantrips</h3>
+        <ul>
+          <li><strong>Mending</strong> &mdash; Tiny plates and rivets re-knit themselves under the arm&rsquo;s guidance. Ghostly schematics flicker in the air as he traces the repair.</li>
+          <li><strong>Mage Hand</strong> &mdash; A semi-translucent, many-jointed hand of inky tendrils manifests, echoing the design of his prosthetic and obeying his gestures.</li>
+        </ul>
+
+        <h3>Always Prepared (Armorer)</h3>
+        <ul>
+          <li><strong>Magic Missile</strong> &mdash; Small violet sigils detach from the arm and streak unerringly toward their targets, leaving straight lines of warped light behind them.</li>
+          <li><strong>Thunderwave</strong> &mdash; Sebastian slams his arm into the ground, releasing a concussive pulse. For a moment, nearby objects seem to exist in overlapping positions as the shockwave passes.</li>
+        </ul>
+
+        <h3>Prepared Spells (6)</h3>
+        <p>Prepared based on INT 18 and level 4. These may be adjusted day-to-day; this list reflects his usual loadout for investigative work and self-protection.</p>
+
+        <h3>1st-level</h3>
+        <ul>
+          <li><strong>Absorb Elements</strong> &mdash; Elemental energy is drawn into the arm, causing its runes to flicker in the captured colour. On his next strike, that energy lashes out in a focused retaliatory burst.</li>
+          <li><strong>Shield</strong> &mdash; A hexagonal lattice of force fractures out from his arm in an instant, forming a translucent, violet-tinged barrier that intercepts the blow.</li>
+          <li><strong>Cure Wounds</strong> &mdash; The arm channels a steady, humming warmth into torn flesh. Strange symbols briefly appear around the injury before fading as the wound knits closed.</li>
+          <li><strong>Detect Magic</strong> &mdash; Sebastian runs his fingers over an object. Threads of colour-coded light become visible to him, mapping the weave of local enchantments.</li>
+        </ul>
+
+        <h3>2nd-level</h3>
+        <ul>
+          <li><strong>Invisibility</strong> &mdash; Runes across his armor dim and then invert, pulling ambient light and attention away. His outline blurs like a half-remembered dream before vanishing.</li>
+          <li><strong>Lesser Restoration</strong> &mdash; The arm&rsquo;s internal systems hum at a different pitch as he purges toxins or maladies. A faint overlay of sigils passes over the afflicted area, rewriting the body back toward a stable state.</li>
+        </ul>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="public-section">
+        <div class="public-badge">Public-Facing Summary &mdash; Safe to Share with Other Players</div>
+        <p><strong>Name &amp; Title:</strong> Lord Sebastian Ilmeth Vilethorn-Alterian, half-elf noble from a distant city with a reputation for odd hours and stranger projects.</p>
+        <p><strong>Public story:</strong> Sole surviving heir of the Alterian family, known for its arcane scholarship. The official tale is that a disastrous laboratory accident took his relatives and injured him severely, leaving him with a remarkable arcane prosthetic arm and a sizeable estate to manage.</p>
+        <p><strong>What people know:</strong> Sebastian is clever, a little dramatic, and clearly more comfortable talking about runes than rituals of court. He is frequently seen taking notes, muttering about "patterns" and "resonances", and tinkering with small devices. His right arm is obviously magical, with faint violet lines that brighten when danger rises.</p>
+        <p><strong>Reason for being near Saltmarsh (public):</strong> He speaks of "investigating unusual arcane phenomena along the coast" and "checking on some dormant Alterian interests" in the region. He appears particularly interested in tales of strange dreams at sea and those who return from voyages changed.</p>
+        <p><strong>Temperament:</strong> Polite, if slightly off-beat. He sometimes uses overly elaborate phrasing or the wrong formalities. Under stress, the practiced noble mask slips, revealing someone far more direct and practical than his title suggests.</p>
+        <p><strong>Mechanical note for table:</strong> Sebastian is a level 4 Half-Elf Armorer Artificer.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

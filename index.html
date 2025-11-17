@@ -285,6 +285,39 @@
         color: var(--danger);
         margin-bottom: 0.4rem;
       }
+      .ac-badge {
+        margin: 0.9rem 0;
+        position: relative;
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        background: radial-gradient(circle at top, #1f1033 0, #05030a 70%);
+        box-shadow: 0 0 16px rgba(168, 85, 255, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-main);
+      }
+
+      .ac-badge-inner {
+        position: relative;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.7rem;
+        padding: 1rem;
+      }
+
+      .ac-badge-value {
+        font-size: 1.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0.05rem 0;
+      }
+
+      .ac-badge-label {
+        font-size: 0.6rem;
+        color: var(--text-soft);
+      }
     </style>
   </head>
   <body>
@@ -434,7 +467,7 @@
             <span>Point Buy &middot; Half-Elf</span>
             <span>ASI: +2 Intelligence</span>
           </div>
-          <div class="pill strong">Armor Class: 17</div>
+
           <div class="inline-kv">
             <span class="label">Senses</span>
             <span>Passive Perception 11</span>
@@ -447,6 +480,15 @@
             <span>Speed 30 ft.</span>
             <span>Hit Points 31</span>
             <span>Initiative +2</span>
+          </div>
+          <div style="display: flex; width: 100%; justify-content: center;">
+            <div class="ac-badge">
+              <div class="ac-badge-inner">
+                <div class="ac-badge-label">Armor</div>
+                <div class="ac-badge-value">17</div>
+                <div class="ac-badge-label">Class</div>
+              </div>
+            </div>
           </div>
           <div class="stat-block">
             <div class="stat">
